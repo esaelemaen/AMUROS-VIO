@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "robot",
+			"path": "."
+		},
+		{
+			"name": "basicIO",
+			"path": "../../../../PlatformIO/Projects/basicIO"
+		}
+	],
+	"settings": {}
+}
