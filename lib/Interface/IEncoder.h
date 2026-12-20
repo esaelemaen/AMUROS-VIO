@@ -1,6 +1,7 @@
 #pragma once
 
-class IEncoder {
+class IEncoder
+{
 public:
     virtual ~IEncoder() = default;
     virtual long getCounts() = 0;

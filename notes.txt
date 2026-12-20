@@ -1,0 +1,14 @@
+===
+Overview of slave system 
+===
+
+# this diagram represent this (slave) system from 
+# the software perspective
+
+CAN-BUS Transceiver => CAN-BUS protocol => Control (PID)     
+                                        V
+                                        |
+                                    Driver Motor
+                                        |
+                                        V
+                                     Encoder
