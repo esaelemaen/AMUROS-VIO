@@ -10,7 +10,7 @@ const char* EncoderCprTest::getName() const {
 }
 
 void EncoderCprTest::execute() {
-    encoder.begin();
+    // encoder.begin();
     encoder.reset();
     long initialCounts = encoder.getCounts();
     long lastCounts = initialCounts;

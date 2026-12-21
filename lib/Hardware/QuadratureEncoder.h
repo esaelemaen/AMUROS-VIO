@@ -17,7 +17,6 @@ private:
         -1, 0, 0, +1,
         0, +1, -1, 0};
 
-
     // Fungsi ISR statis yang akan ditempatkan di IRAM
     static void IRAM_ATTR isrHandler(void *arg);
 

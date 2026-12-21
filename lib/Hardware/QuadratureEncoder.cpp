@@ -17,6 +17,7 @@ void QuadratureEncoder::begin()
 
     // Melewatkan pointer 'this' sebagai argumen ke ISR
     attachInterruptArg(digitalPinToInterrupt(pinA), isrHandler, this, CHANGE);
+    attachInterruptArg(digitalPinToInterrupt(pinB), isrHandler, this, CHANGE);
 }
 
 void IRAM_ATTR QuadratureEncoder::isrHandler(void *arg)
