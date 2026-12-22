@@ -40,11 +40,27 @@ void IRAM_ATTR QuadratureEncoder::handleInterrupt()
     encoderState = currentState;
 }
 
+long QuadratureEncoder::generateDummyCounts()
+{
+    long value = millis();
+    return value;
+}
+
+void QuadratureEncoder::setCountsDummy(bool isDummy = false)
+{
+    isCountsDummy = isDummy;
+}
+
 long QuadratureEncoder::getCounts()
 {
     // Nonaktifkan interupsi sejenak saat membaca variabel volatile multi-byte
     noInterrupts();
-    int32_t value = counts;
+    int32_t value;
+    if (isCountsDummy) {
+        value = generateDummyCounts();
+    } else {
+        value = counts;
+    }
     interrupts();
     return value;
 }
