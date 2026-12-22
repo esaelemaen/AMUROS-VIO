@@ -32,5 +32,5 @@ public:
     void begin() override;
     void generateDummyData(); // pindah ke kode baru,
     void handleIncomingCAN(BroadcastPayload &buffer, ResponsePayload &responseBuffer);
-    void checkWatchdog();
+    void checkWatchdog(); //pindah ke kode baru
 };
