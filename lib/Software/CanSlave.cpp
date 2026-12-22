@@ -51,7 +51,7 @@ void CanSlave::generateDummyData()
     }
 }
 
-void CanSlave::handleIncomingCAN(BroadcastPayload* cmdBuffer, ResponsePayload* responseBuffer)
+void CanSlave::handleIncomingCAN(BroadcastPayload &cmdBuffer, ResponsePayload &responseBuffer)
 {
 
     struct can_frame rxFrame;
@@ -77,7 +77,7 @@ void CanSlave::handleIncomingCAN(BroadcastPayload* cmdBuffer, ResponsePayload* r
             // Reset Bit 1 (Watchdog Timeout Cleared)
             currentFeedback.status_flags &= ~(1 << 1);
 
-            *cmdBuffer = receivedCmd;
+            cmdBuffer = receivedCmd;
 
             // Serial.printf("[SLAVE %d] Rx Broadcast -> Mode: %d | Target: %d | Seq: %d\n",
             //               slaveId, receivedCmd.mode, myTarget, receivedCmd.seq_num);
@@ -95,7 +95,7 @@ void CanSlave::handleIncomingCAN(BroadcastPayload* cmdBuffer, ResponsePayload* r
             currentFeedback.status_flags = (STATUS_FLAGS_MACRO & ~0x01) | activeModeBit;
             
 
-            currentFeedback = *responseBuffer;
+            currentFeedback = responseBuffer;
 
             // Kirim Snapshot Feedback
             memcpy(txFrame.data, &currentFeedback, sizeof(ResponsePayload));

@@ -30,6 +30,6 @@ public:
     CanSlave(MCP2515 &canMcp, uint8_t slaveId);
     void begin() override;
     void generateDummyData(); // pindah ke kode baru,
-    void handleIncomingCAN(BroadcastPayload* buffer, ResponsePayload* responseBuffer);
+    void handleIncomingCAN(BroadcastPayload &buffer, ResponsePayload &responseBuffer);
     void checkWatchdog();
 };
