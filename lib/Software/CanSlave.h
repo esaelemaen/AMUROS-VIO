@@ -5,6 +5,7 @@
 #include "CanDataProtocol.h"
 #include "../interface/ITransceiver.h"
 
+#define VERBOSE 1
 #define STATUS_FLAGS_MACRO 0x01 // Status custom (Bit 0: 1=PID, 0=PWM)
 
 class CanSlave : public ITransceiver

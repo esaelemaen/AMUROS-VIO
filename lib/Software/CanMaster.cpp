@@ -5,7 +5,6 @@ CanMaster::CanMaster(MCP2515 &canMcp)
 {
 }
 
-
 void CanMaster::begin()
 {
     canMcp.reset();
@@ -13,7 +12,6 @@ void CanMaster::begin()
     setupHardwareFilter();
     canMcp.setNormalMode();
 }
-
 
 void CanMaster::setupHardwareFilter()
 {
@@ -30,11 +28,9 @@ void CanMaster::setupHardwareFilter()
     canMcp.setFilter(MCP2515::RXF5, false, 0x200);
 }
 
-
 void CanMaster::parseSerialCommands()
 {
 }
-
 
 void CanMaster::executeControlCycle(bool sendBroadcast, ResponsePayload (&responseBuffer)[3])
 {
@@ -66,6 +62,7 @@ void CanMaster::executeControlCycle(bool sendBroadcast, ResponsePayload (&respon
 
     unsigned long tElapsedUs = micros() - tStartCycle;
 
+#if VERBOSE
     // Output Telemetri Performa CAN Bus
     Serial.printf("[BUS PERF] Siklus Selesai dlm %lu us | S1: %s | S2: %s | S3: %s\n",
                   tElapsedUs,
@@ -73,17 +70,20 @@ void CanMaster::executeControlCycle(bool sendBroadcast, ResponsePayload (&respon
                   slaveResponded[1] ? "OK" : "TIMEOUT",
                   slaveResponded[2] ? "OK" : "TIMEOUT");
 
+#endif
+
     for (int i = 0; i < 3; i++)
     {
         if (slaveResponded[i])
         {
+#if VERBOSE
             Serial.printf("  -> S%d: Enc=%ld, RPM=%.1f, Status=0x%02X\n",
                           i + 1, slaveResponses[i].encoder_count,
                           slaveResponses[i].actual_rpm / 10.0, slaveResponses[i].status_flags);
+#endif
         }
     }
 }
-
 
 bool CanMaster::requestSlaveFeedback(uint32_t reqId, uint32_t expectedRespId, ResponsePayload &outPayload)
 {
@@ -108,7 +108,8 @@ bool CanMaster::requestSlaveFeedback(uint32_t reqId, uint32_t expectedRespId, Re
     return false; // Timeout
 }
 
-void CanMaster::assignCommands(int16_t m1, int16_t m2, int16_t m3){
+void CanMaster::assignCommands(int16_t m1, int16_t m2, int16_t m3)
+{
     currentCommand.target_m1 = m1;
     currentCommand.target_m2 = m2;
     currentCommand.target_m3 = m3;

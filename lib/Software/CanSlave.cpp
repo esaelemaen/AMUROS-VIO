@@ -79,8 +79,12 @@ void CanSlave::handleIncomingCAN(BroadcastPayload &cmdBuffer, ResponsePayload &r
 
             cmdBuffer = receivedCmd;
 
-            // Serial.printf("[SLAVE %d] Rx Broadcast -> Mode: %d | Target: %d | Seq: %d\n",
-            //               slaveId, receivedCmd.mode, myTarget, receivedCmd.seq_num);
+#if VERBOSE
+            Serial.printf("[SLAVE %d] Rx Broadcast -> Mode: %d | Target: %d | Seq: %d\n",
+                          slaveId, receivedCmd.mode, myTarget, receivedCmd.seq_num);
+
+#endif
+
         }
 
         // B. Terima Request Feedback untuk Node Ini (0x101..0x103)
@@ -93,7 +97,6 @@ void CanSlave::handleIncomingCAN(BroadcastPayload &cmdBuffer, ResponsePayload &r
             // Tulis status_flags gabungan macro dan runtime
             uint8_t activeModeBit = (receivedCmd.mode == MODE_CLOSED_LOOP_PID) ? 1 : 0;
             currentFeedback.status_flags = (STATUS_FLAGS_MACRO & ~0x01) | activeModeBit;
-            
 
             currentFeedback = responseBuffer;
 
@@ -101,8 +104,12 @@ void CanSlave::handleIncomingCAN(BroadcastPayload &cmdBuffer, ResponsePayload &r
             memcpy(txFrame.data, &currentFeedback, sizeof(ResponsePayload));
             canMcp.sendMessage(&txFrame);
 
-            // Serial.printf("[SLAVE %d] Tx Response Sent -> Enc: %ld | RPM: %d\n",
-            //               slaveId, currentFeedback.encoder_count, currentFeedback.actual_rpm);
+#if VERBOSE
+            Serial.printf("[SLAVE %d] Tx Response Sent -> Enc: %ld | RPM: %d\n",
+                          slaveId, currentFeedback.encoder_count, currentFeedback.actual_rpm);
+
+#endif
+
         }
     }
 }
@@ -114,6 +121,5 @@ void CanSlave::checkWatchdog()
     {                                             // 150 ms timeout
         currentFeedback.status_flags |= (1 << 1); // Set Bit 1: Watchdog Triggered
         currentFeedback.actual_rpm = 0;           // Motor berhenti
-    }
+    } // comment : control motor dan set nilai feedback seharusnya bukan dalam class can. watchdog harus dipindah
 }
-

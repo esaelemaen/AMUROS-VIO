@@ -5,6 +5,7 @@
 #include "CanDataProtocol.h"
 
 #define STATUS_FLAGS_MACRO 0x01 // Status custom (Bit 0: 1=PID, 0=PWM)
+#define VERBOSE 1
 
 class CanMaster
 {
