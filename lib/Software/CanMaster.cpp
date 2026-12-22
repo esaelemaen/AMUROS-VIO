@@ -36,7 +36,7 @@ void CanMaster::parseSerialCommands()
 }
 
 
-void CanMaster::executeControlCycle(bool sendBroadcast)
+void CanMaster::executeControlCycle(bool sendBroadcast, ResponsePayload (&responseBuffer)[3])
 {
     unsigned long tStartCycle = micros();
 
@@ -61,6 +61,7 @@ void CanMaster::executeControlCycle(bool sendBroadcast)
     for (int i = 0; i < 3; i++)
     {
         slaveResponded[i] = requestSlaveFeedback(reqIDs[i], respIDs[i], slaveResponses[i]);
+        responseBuffer[i] = slaveResponses[i];
     }
 
     unsigned long tElapsedUs = micros() - tStartCycle;

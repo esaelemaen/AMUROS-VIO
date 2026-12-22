@@ -26,7 +26,7 @@ public:
     void begin();
     void setupHardwareFilter();
     void parseSerialCommands();
-    void executeControlCycle(bool sendBroadcast);
+    void executeControlCycle(bool sendBroadcast, ResponsePayload (&responseBuffer)[3]);
     bool requestSlaveFeedback(uint32_t reqId, uint32_t expectedRespId, ResponsePayload &outPayload);
     void assignCommands(int16_t m1, int16_t m2, int16_t m3);
 };
