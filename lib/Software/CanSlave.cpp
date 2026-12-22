@@ -25,7 +25,6 @@ void CanSlave::begin()
 
 void CanSlave::setupSlaveFilter()
 {
-
     canMcp.setConfigMode();
 
     // Mask 0 & Filter 0: Terima Broadcast Command (0x100)
@@ -52,7 +51,7 @@ void CanSlave::generateDummyData()
     }
 }
 
-void CanSlave::handleIncomingCAN()
+void CanSlave::handleIncomingCAN(BroadcastPayload* cmdBuffer, ResponsePayload* responseBuffer)
 {
 
     struct can_frame rxFrame;
@@ -78,6 +77,8 @@ void CanSlave::handleIncomingCAN()
             // Reset Bit 1 (Watchdog Timeout Cleared)
             currentFeedback.status_flags &= ~(1 << 1);
 
+            *cmdBuffer = receivedCmd;
+
             // Serial.printf("[SLAVE %d] Rx Broadcast -> Mode: %d | Target: %d | Seq: %d\n",
             //               slaveId, receivedCmd.mode, myTarget, receivedCmd.seq_num);
         }
@@ -92,6 +93,9 @@ void CanSlave::handleIncomingCAN()
             // Tulis status_flags gabungan macro dan runtime
             uint8_t activeModeBit = (receivedCmd.mode == MODE_CLOSED_LOOP_PID) ? 1 : 0;
             currentFeedback.status_flags = (STATUS_FLAGS_MACRO & ~0x01) | activeModeBit;
+            
+
+            currentFeedback = *responseBuffer;
 
             // Kirim Snapshot Feedback
             memcpy(txFrame.data, &currentFeedback, sizeof(ResponsePayload));
@@ -112,3 +116,4 @@ void CanSlave::checkWatchdog()
         currentFeedback.actual_rpm = 0;           // Motor berhenti
     }
 }
+
