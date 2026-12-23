@@ -15,7 +15,7 @@ void CanSlaveTest::execute() {
 
         response.actual_rpm = (response.actual_rpm + 1 >= 100) ? 100 : (response.actual_rpm + 1);
 
-        can.generateDummyData();
+        // can.generateDummyData();
         can.handleIncomingCAN(cmd, response);
     }
 }
