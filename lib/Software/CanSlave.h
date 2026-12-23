@@ -28,7 +28,7 @@ private:
     void setupSlaveFilter();
 
 public:
-    CanSlave(MCP2515 &canMcp, uint8_t slaveId);
+    CanSlave(MCP2515& canMcp, uint8_t slaveId);
     void begin() override;
     void generateDummyData(); // pindah ke kode baru,
     void handleIncomingCAN(BroadcastPayload &buffer, ResponsePayload &responseBuffer);

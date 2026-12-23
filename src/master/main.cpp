@@ -8,7 +8,7 @@ MCP2515 mcpCan(MCP2515_CS_PIN);
 CanMaster can(mcpCan);
 CanMasterTest canTest(can);
 
-constexpr TestCode ACTIVE_TEST_MODE = TestCode::ENCODER_CPR;
+constexpr TestCode ACTIVE_TEST_MODE = TestCode::CAN_MASTER_TRAFFIC;
 
 
 const TestRegistryItem testRegistry[] = {
@@ -23,7 +23,8 @@ HardwareTestRunner testRunner(
 );
 
 void setup() {
-
+    Serial.begin(115200);
+    testRunner.begin();
 }
 
 void loop() {
