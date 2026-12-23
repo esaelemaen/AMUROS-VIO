@@ -9,6 +9,7 @@ const char* CanSlaveTest::getName() const {
 }
 
 void CanSlaveTest::execute() {
+    can.begin();
     Serial.println("[TEST 21] Mulai menerima data CAN-BUS");
     for (;;) {
         can.generateDummyData();
