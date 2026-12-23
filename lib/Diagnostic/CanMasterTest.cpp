@@ -15,6 +15,7 @@ void CanMasterTest::execute()
     unsigned long prevMillis = currentMillis;
     unsigned long intervalCommands = 100;
 
+    can.begin();
     cmd.mode = 1;
 
     for (;;)

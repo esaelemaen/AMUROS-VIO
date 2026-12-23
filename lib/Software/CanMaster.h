@@ -23,7 +23,7 @@ private:
     const unsigned long REQ_TIMEOUT_US = 4000;  // Timeout polling per Slave 3 ms (3000 us)
 
 public:
-    CanMaster(MCP2515 &canMcp);
+    CanMaster(MCP2515& canMcp);
     void begin();
     void setupHardwareFilter();
     void parseSerialCommands();
