@@ -12,6 +12,9 @@ void CanSlaveTest::execute() {
     can.begin();
     Serial.println("[TEST 21] Mulai menerima data CAN-BUS");
     for (;;) {
+
+        response.actual_rpm = (response.actual_rpm + 1 >= 100) ? 100 : (response.actual_rpm + 1);
+
         can.generateDummyData();
         can.handleIncomingCAN(cmd, response);
     }
