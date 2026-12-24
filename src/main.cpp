@@ -22,15 +22,18 @@ HardwareTestRunner testRunner(
 );
 
 void setup() {
-  testRunner.begin();
   
   Serial.begin(115200);
   encoder.begin();
-  Serial.println("ESP32 Rotary Encoder Ready");
+  testRunner.begin();
+  // Serial.println("ESP32 Rotary Encoder Ready");
 }
 
 void loop() {
   // put your main code here, to run repeatedly:
-
+  // long counts = encoder.getCounts();
+  // Serial.printf("instant get count => %ld \n", counts);
+  
+  // delay(100);
 }
 
