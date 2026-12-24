@@ -22,10 +22,11 @@ private:
     const unsigned long CYCLE_INTERVAL_MS = 50; // Siklus kontrol 50 ms (20 Hz)
     const unsigned long REQ_TIMEOUT_US = 4000;  // Timeout polling per Slave 3 ms (3000 us)
 
+    void setupHardwareFilter();
+
 public:
     CanMaster(MCP2515& canMcp);
     void begin();
-    void setupHardwareFilter();
     void parseSerialCommands();
     void executeControlCycle(bool sendBroadcast, ResponsePayload (&responseBuffer)[3]);
     bool requestSlaveFeedback(uint32_t reqId, uint32_t expectedRespId, ResponsePayload &outPayload);
